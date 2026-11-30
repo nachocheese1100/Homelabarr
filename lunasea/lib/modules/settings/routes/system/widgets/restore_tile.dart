@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:lunasea/core.dart';
 import 'package:lunasea/database/config.dart';
+import 'package:lunasea/modules/homelabarr_dev/backup_restore_route.dart';
 import 'package:lunasea/system/filesystem/file.dart';
 import 'package:lunasea/system/filesystem/filesystem.dart';
 
@@ -22,8 +23,21 @@ class SettingsSystemBackupRestoreRestoreTile extends StatelessWidget {
 
   Future<void> _restore(BuildContext context) async {
     try {
-      LunaFile? file = await LunaFileSystem().read(context, ['lunasea']);
-      if (file != null) await _decryptBackup(context, file);
+      LunaFile? file = await LunaFileSystem().read(context, ['lunasea', 'json']);
+      if (file != null) {
+        final content = String.fromCharCodes(file.data);
+        if (content.contains('"app": "Homelabarr"') || content.contains('"app":"Homelabarr"')) {
+          if (context.mounted) {
+            await Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => HomelabarrBackupRoute(initialJson: content),
+              ),
+            );
+          }
+          return;
+        }
+        await _decryptBackup(context, file);
+      }
     } catch (error, stack) {
       LunaLogger().error('Failed to restore device backup', error, stack);
       showLunaErrorSnackBar(

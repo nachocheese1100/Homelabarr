@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:lunasea/core.dart';
+import 'package:lunasea/modules/homelabarr_dev/backup_restore_route.dart';
 import 'package:lunasea/router/routes/settings.dart';
 import 'package:lunasea/widgets/sheets/onboarding/walkthrough.dart';
 import 'package:lunasea/widgets/ui/homelabarr_themes.dart';
@@ -54,6 +55,14 @@ class _State extends State<SettingsRoute> with LunaScrollControllerMixin {
           body: const [TextSpan(text: 'Re-run the guided Homelabarr setup wizard')],
           trailing: const LunaIconButton(icon: Icons.auto_fix_high_rounded),
           onTap: () => HomelabarrWalkthrough.show(context),
+        ),
+        LunaBlock(
+          title: 'Full Backup & Restore',
+          body: const [TextSpan(text: 'Export or restore full JSON backup (All *arr apps, keys & layout)')],
+          trailing: const LunaIconButton(icon: Icons.backup_rounded),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const HomelabarrBackupRoute()),
+          ),
         ),
         LunaBlock(
           title: 'settings.Configuration'.tr(),

@@ -16,6 +16,14 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.2.3",
+          "date": "2026-11-30",
+          "localizedDescription": "Universal Full JSON Backup & Restore across all entry points: direct top-level Settings tile, Settings -> System JSON restore, 1-tap restore on Walkthrough step 0, and legacy file picker support.",
+          "downloadURL": "https://github.com/nachocheese1100/Homelabarr/releases/download/v1.2.3/Homelabarr-v1.2.3-unsigned.ipa",
+          "size": 13444204,
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "1.2.2",
           "date": "2026-11-25",
           "localizedDescription": "Fixes automatic indexer searches on add: sets Radarr ('searchForMovie') and Sonarr ('searchForMissing') defaults to true so adding media automatically queries indexers and downloads immediately.",

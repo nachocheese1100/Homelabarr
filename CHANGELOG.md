@@ -6,6 +6,18 @@ Homelabarr is a fork of [CometTools/LunaSea](https://github.com/CometTools/LunaS
 
 ---
 
+## [v1.2.3] — 2026-11-30
+
+### Added & Improved
+- **Universal Full Backup & Restore:**
+  - **Main Settings Access:** Added a direct **"Full Backup & Restore"** option on the top-level Settings page for immediate visibility.
+  - **System Settings Integration:** Added **"Full Backup & Restore (JSON)"** to **Settings → System**, allowing quick access via Clipboard or File.
+  - **Smart System File Restore:** Enhanced the legacy **Settings → System → Restore From Device** picker to accept both `.lunasea` and `.json` files; selecting a Homelabarr JSON backup now automatically routes and imports the configuration.
+  - **One-Tap Onboarding Restore:** Added a **"Restore Existing Backup (JSON / Clipboard)"** button on Step 0 of the First-Time Setup Walkthrough so fresh AltStore/SideStore installs can restore in one tap without walking through the setup wizard.
+- **AltStore & SideStore Compatibility:** Full metadata, source catalog, and release synchronization for version v1.2.3.
+
+---
+
 ## [v1.2.2] — 2026-11-25
 
 ### Added & Improved

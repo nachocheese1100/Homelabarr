@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:lunasea/core.dart';
 import 'package:lunasea/database/database.dart';
+import 'package:lunasea/modules/homelabarr_dev/backup_restore_route.dart';
 import 'package:lunasea/modules/settings.dart';
 import 'package:lunasea/modules/settings/routes/system/widgets/backup_tile.dart';
 import 'package:lunasea/modules/settings/routes/system/widgets/restore_tile.dart';
@@ -40,6 +41,15 @@ class _State extends State<SystemRoute> with LunaScrollControllerMixin {
     return LunaListView(
       controller: scrollController,
       children: <Widget>[
+        LunaBlock(
+          title: 'Full Backup & Restore (JSON)',
+          body: const [TextSpan(text: 'Export or import complete Homelabarr configuration via File or Clipboard')],
+          trailing: const LunaIconButton(icon: Icons.backup_rounded),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const HomelabarrBackupRoute()),
+          ),
+        ),
+        LunaDivider(),
         const SettingsSystemBackupRestoreBackupTile(),
         const SettingsSystemBackupRestoreRestoreTile(),
         LunaDivider(),

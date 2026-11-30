@@ -16,7 +16,8 @@ import 'package:lunasea/widgets/sheets/prowlarr_search/sheet.dart';
 import 'package:lunasea/widgets/ui/homelabarr_themes.dart';
 
 class HomelabarrBackupRoute extends StatefulWidget {
-  const HomelabarrBackupRoute({super.key});
+  final String? initialJson;
+  const HomelabarrBackupRoute({super.key, this.initialJson});
 
   @override
   State<HomelabarrBackupRoute> createState() => _HomelabarrBackupRouteState();
@@ -24,6 +25,16 @@ class HomelabarrBackupRoute extends StatefulWidget {
 
 class _HomelabarrBackupRouteState extends State<HomelabarrBackupRoute> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialJson != null && widget.initialJson!.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _applyBackupJson(widget.initialJson!);
+      });
+    }
+  }
 
   Map<String, dynamic> _buildBackupPayload() {
     final p = LunaProfile.current;
@@ -228,6 +239,9 @@ class _HomelabarrBackupRouteState extends State<HomelabarrBackupRoute> {
       title: 'Backup Restored',
       message: 'All apps, credentials, theme & layout restored!',
     );
+    if (mounted) {
+      Navigator.of(context).maybePop(true);
+    }
   }
 
   Future<void> _importFromFile() async {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lunasea/core.dart';
+import 'package:lunasea/modules/homelabarr_dev/backup_restore_route.dart';
 import 'package:lunasea/modules/homelabarr_dev/dev_config.dart';
 import 'package:lunasea/modules/lidarr.dart';
 import 'package:lunasea/modules/nzbget.dart';
@@ -447,6 +448,28 @@ class _WalkthroughPageState extends State<_WalkthroughPage> {
                 color: LunaColours.grey,
               ),
               textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 20),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.restore_page_rounded, color: LunaColours.orange),
+              label: const Text(
+                'Restore Existing Backup (JSON / Clipboard)',
+                style: TextStyle(color: LunaColours.white, fontWeight: FontWeight.w600, fontSize: 13),
+              ),
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(color: LunaColours.orange),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+              onPressed: () async {
+                final restored = await Navigator.of(context).push<bool>(
+                  MaterialPageRoute(builder: (_) => const HomelabarrBackupRoute()),
+                );
+                if (restored == true && context.mounted) {
+                  await HomelabarrWalkthrough.markCompleted();
+                  Navigator.of(context).pop();
+                }
+              },
             ),
           ],
         );
